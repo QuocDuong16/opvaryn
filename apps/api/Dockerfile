@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags '-s -w' -o /out/se
     && CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags '-s -w' -o /out/migrate ./cmd/migrate \
     && CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags '-s -w' -o /out/useradm ./cmd/useradm
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 
 # ca-certificates for outbound TLS, tzdata so timestamps render in the host zone.
 RUN apk add --no-cache ca-certificates tzdata \
