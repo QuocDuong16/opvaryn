@@ -21,9 +21,9 @@ env:
 
 jobs:
   quality:
-    name: Quality gate (lint, types, tests, build)
+    name: Quality gate (toolchain, workflows, API, web)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,73 +54,26 @@ jobs:
       - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile --store-dir "$HOME/.pnpm-store"
 
-      # The same gate contributors run locally: contract freshness, formatting,
+      # The exact gate contributors run locally: contract freshness, formatting,
       # lint, vulnerability and security scans, tests, production builds,
       # workflow linting and the docs check.
       - name: Run quality gate
         run: make quality-check
 
-  integration:
-    name: API integration (PostgreSQL + smoke test)
+  compose:
+    name: Compose config and deployment images
     runs-on: ubuntu-24.04
-    # The job grew with the product: it now also proves state survives a crash and builds
-    # both deployment images (each of which installs dependencies and compiles). 20 minutes
-    # was the old budget and a slow runner hit it, cancelling the job mid-run.
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install toolchain from mise.toml
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-        with:
-          cache: true
-
-      - name: Install workspace dependencies
-        run: pnpm install --frozen-lockfile
-
-      # Uses the same pinned image as local development (deployments/docker-compose.yml).
-      - name: Start PostgreSQL
-        run: make docker-up
-
-      # Both compose modes are validated before anything runs: the pilot profile is
-      # what a deployment uses, and a broken service definition should fail here.
-      - name: Validate the compose configuration
+      - name: Validate compose configuration
         run: make docker-config
 
-      - name: Apply migrations
-        run: cd apps/api && go run ./cmd/migrate
-
-      # Builds the server, starts it and exercises the vertical slice:
-      # health, readiness, metadata, create, duplicate and validation responses.
-      - name: Smoke test the API
-        run: make smoke-api
-
-      # Builds the web app too, renders the demo pages, replays the form server
-      # actions and verifies the stored rows and the saved dashboard layout.
-      # The job name stays stable: the branch ruleset requires this exact check.
-      - name: Smoke test the demo flows
-        run: make smoke-demo-flows
-
-      # Acceptance criterion #7: a crash must not lose workflow state and a retry must
-      # not apply a decision twice. The script kills the API with SIGKILL and checks.
-      - name: Prove state survives a restart
-        run: make smoke-restart
-
-      # The deployment images are part of the product: build them here so a broken
-      # Dockerfile or a base image that stopped resolving fails the gate instead of
-      # the next deploy. Nothing is pushed anywhere.
-      - name: Build the deployment images
+      # Build only; nothing is pushed. A broken Dockerfile or a base image that
+      # stopped resolving fails the gate before a deployment does.
+      - name: Build deployment images
         run: make images-build
-
-      # A snapshot, never `make docker-logs`: following the logs on failure keeps the
-      # step (and therefore the job) alive until the 40-minute timeout.
-      - name: Show container logs on failure
-        if: failure()
-        run: make docker-logs-tail
-
-      - name: Stop PostgreSQL
-        if: always()
-        run: make docker-down

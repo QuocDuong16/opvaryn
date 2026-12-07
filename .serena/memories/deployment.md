@@ -19,8 +19,8 @@ This memory holds only what is easy to get wrong when changing the deployment.
   directly (BFF, ADR 0008). Its healthcheck speaks TLS to the served hostname via `extra_hosts`, so a
   broken handshake is unhealthy instead of silent. With TLS in front, `API_ENV=production` is safe to
   set (cookie `Secure`) — the runbook's section 3 explains installing the root CA on clients.
-- Two images built from this repository, base images pinned by digest, both Dockerfiles watched by
-  Dependabot: `apps/api/Dockerfile` (static Go binaries + `sql/`, non-root) and `apps/web/Dockerfile`
+- Two images built from this repository, base images pinned by digest and updated by hand:
+  `apps/api/Dockerfile` (static Go binaries + `sql/`, non-root) and `apps/web/Dockerfile`
   (Next.js **standalone**; build context is the repository root because the app consumes the
   workspace `@opvaryn/contracts` package). `next.config.ts` sets `output: 'standalone'` for this;
   `apps/web/public/` exists (with a `.gitkeep`) so the image can copy it.
@@ -57,6 +57,6 @@ This memory holds only what is easy to get wrong when changing the deployment.
 
 ## CI
 
-- The integration job builds both images (`make images-build`) after the smoke tests, so a broken
-  Dockerfile fails the gate instead of the next deploy. Job names are part of the branch ruleset —
-  do not rename them.
+- The `compose` CI job validates both compose modes and builds both images (`make images-build`),
+  so a broken Dockerfile fails the gate instead of the next deploy (ADR 0038). Job names are part
+  of the branch ruleset — do not rename them without updating it.

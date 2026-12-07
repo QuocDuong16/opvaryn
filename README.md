@@ -111,7 +111,7 @@ Yêu cầu: [mise](https://mise.jdx.dev) và Docker. Hướng dẫn đầy đủ
 xử lý sự cố) nằm ở [docs/demo-guide.md](docs/demo-guide.md).
 
 ```bash
-mise install                 # pin go 1.27.4, node 26.13.1, pnpm 12.23.0 + Go tools
+mise install                 # pin go 1.27.4, node 26.14.0, pnpm 12.26.0 + Go tools
 pnpm install                 # cài dependency cho apps/web và packages
 cp .env.example .env         # cổng 21xxx, không đụng project khác trên máy
 
@@ -184,14 +184,11 @@ Các target thường dùng:
 
 - `make quality-check` là gate duy nhất: contract freshness, format, lint, quét bảo mật
   (gosec, govulncheck), test, build production, lint workflow và kiểm tra docs.
-- GitHub Actions chạy đúng gate đó ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), kèm
-  một job integration dùng PostgreSQL thật: apply migration, chạy `make smoke-api` rồi
-  `make smoke-demo-flows` (build cả web, replay form của các luồng demo và kiểm chứng dữ liệu lưu).
-- [CodeQL](.github/workflows/codeql.yml) quét Go và TypeScript trên mỗi PR, mỗi lần push lên
-  `main` và hằng tuần; [dependency review](.github/workflows/dependency-review.yml) chặn
-  dependency mới có lỗ hổng mức high hoặc license copyleft.
-- Dependabot mở PR cập nhật theo tuần cho gomod, npm, GitHub Actions và docker-compose. Các pin
-  trong `mise.toml` (go/node/pnpm, công cụ Go) và digest image được cập nhật thủ công.
+- GitHub Actions có đúng hai job trong [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+  `quality` chạy gate ở trên; `compose` kiểm tra cấu hình compose và build ảnh deploy (không push).
+- Smoke test (`make smoke-api`, `make smoke-demo-flows`, `make smoke-restart`) chạy local trước khi
+  mở PR. Các pin tool trong `mise.toml` (go/node/pnpm, công cụ Go), digest image và action pin được
+  cập nhật thủ công. Chi tiết: [ADR 0038](docs/adr/0038-ci-theo-kieu-cac-project-anh-em.md).
 
 ## Bảo mật và giấy phép
 

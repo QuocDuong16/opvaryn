@@ -42,8 +42,8 @@ contribution accepted in writing becomes the exclusive property of the copyright
 
 The Software depends on third-party open-source packages, each governed by its own license.
 Those licenses apply to those components only and grant no right to the Software itself.
-Dependencies must remain permissively licensed; copyleft dependencies are not accepted (enforced
-by the dependency-review workflow).
+Dependencies must remain permissively licensed; copyleft dependencies are not accepted and are
+reviewed by hand before they are added.
 
 ## 6. No warranty
 

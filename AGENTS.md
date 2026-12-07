@@ -224,9 +224,9 @@ Working agreement for agents and contributors in this repository.
   only (`make docker-up`, for `make dev` on the host); with the `pilot` profile it is the whole
   product on one internal host (`make pilot-up`: migrate → api → web → backup). One file on
   purpose, so the two topologies cannot drift.
-- Pin images by digest, never `latest`; Dependabot watches both the compose file and the two
-  Dockerfiles. `apps/web/Dockerfile` builds from the repository root (it needs the workspace
-  contracts package) and runs the Next.js standalone server.
+- Pin images by digest, never `latest`, and update the digests by hand when a base image changes.
+  `apps/web/Dockerfile` builds from the repository root (it needs the workspace contracts
+  package) and runs the Next.js standalone server.
 - `api` waits for the one-shot `migrate` service to exit successfully, so a deploy never serves an
   unmigrated database. A migration that fails stops the rollout; migrations are immutable, so a
   mistake is fixed with a new file.
@@ -241,18 +241,20 @@ Working agreement for agents and contributors in this repository.
 
 ## CI and compliance
 
-- CI is GitHub Actions. It runs the same local gate (`make quality-check`) plus an integration
-  job that applies migrations, runs `make smoke-api` against PostgreSQL and then
-  `make smoke-demo-flows` against a production build of the web app. Workflows call Makefile
-  targets and stay in sync with them — do not re-implement checks inline in a workflow. The
-  integration job's name is part of the branch ruleset's required checks: renaming it blocks
-  every PR, so change the ruleset in the same effort.
-- `actionlint` is part of `quality-check`; a workflow change that fails it fails the gate.
-- Actions stay pinned by full commit SHA with a version comment; Dependabot updates them.
+- CI is GitHub Actions with one `ci.yml` and two jobs: `quality` runs the same local gate
+  (`make quality-check`); `compose` validates both compose modes (`make docker-config`) and builds
+  both deployment images (`make images-build`) without pushing them. Workflows call Makefile
+  targets and stay in sync with them — do not re-implement checks inline in a workflow. Smoke
+  tests (`make smoke-api`, `make smoke-demo-flows`, `make smoke-restart`) remain local checks.
+  Job names are required status checks on `main`: renaming a job blocks every PR, so change the
+  branch ruleset in the same effort (ADR 0038).
+- `actionlint` (with the pinned `shellcheck`) is part of `quality-check`; a workflow change that
+  fails it fails the gate.
+- Actions stay pinned by full commit SHA with a version comment; update them by hand.
 - OPVARYN is proprietary, non-commercial software (`LICENSE.md`). New dependencies must be
   permissively licensed (MIT, BSD, Apache-2.0, ISC). Copyleft (GPL, LGPL, AGPL, SSPL) and
-  source-available licences are rejected by the dependency-review workflow and must not be added
-  by hand either; ask before adding a dependency whose licence is unclear.
+  source-available licences are rejected and must not be added by hand either; review every new
+  dependency's licence before adding it — ask before adding one whose licence is unclear.
 - Never put secrets, tokens or personal data into the repository, workflows or logs; CI uses the
   GitHub-provided token only.
 - Security problems go through private advisories (`SECURITY.md`), never public issues. The

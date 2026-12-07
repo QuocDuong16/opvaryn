@@ -30,9 +30,9 @@ open playbook decision), OIDC when the organisation has an IdP, and drag-and-dro
   scripts call it **before** a run (so a failed run's evidence stays) and after one that passed,
   and `make clean-smoke-data` runs it by hand. It needs **bash**, not sh — its compose invocation
   is an array, and a caller using `sh` gets a syntax error that a swallowed exit status hides.
-- `.github/` — CI (`workflows/`: quality gate, integration smoke, CodeQL, dependency review),
-  `dependabot.yml`, `CODEOWNERS`, issue/PR templates; these templates are the Vietnamese/English
-  forms users see, keep them honest.
+- `.github/` — one CI workflow (`workflows/ci.yml`: quality gate + compose config/build),
+  `CODEOWNERS`, issue/PR templates; these templates are the Vietnamese/English forms users see,
+  keep them honest.
 - Legal and policy documents at the root: `LICENSE.md` (proprietary, no-copy/no-commercial),
   `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`; the required-docs list lives in
   `scripts/check-docs.mjs`.
@@ -79,9 +79,10 @@ open playbook decision), OIDC when the organisation has an IdP, and drag-and-dro
   `mem:suggested_commands` for the script), never as a side effect of code work.
 - Sibling repos in `~/Workspace/nian-*` are a larger, more mature ecosystem; this repo mirrors
   their toolchain and quality-gate conventions, not their feature scope.
-- Hosted on GitHub with GitHub Actions CI: `.github/workflows/` mirrors `make quality-check` plus
-  an integration job (migrate + `make smoke-api`). Do not add `renovate.json` or `.forgejo/` —
-  that is sibling-repo tooling; dependency updates come from Dependabot (`.github/dependabot.yml`).
+- Hosted on GitHub with one CI workflow: `quality` runs `make quality-check`, `compose` validates
+  compose and builds the deploy images (ADR 0038). Smoke tests are local checks. Do not add
+  `renovate.json`, `.forgejo/`, Dependabot or separate security workflows — tooling the repo
+  deliberately dropped; pins are updated by hand.
 
 Working rules: `mem:conventions` before writing code; `mem:task_completion` before declaring a
 task done; `mem:tech_stack` for pins and dependencies; `mem:suggested_commands` to run things.

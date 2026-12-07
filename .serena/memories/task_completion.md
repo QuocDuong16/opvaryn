@@ -12,11 +12,11 @@
   no extra tool), workspace web dependencies (`pnpm -r outdated`) and newer mise tool versions
   (`mise outdated --bump`, includes majors and tools from the global config). It never changes
   files and is not part of `quality-check`; major upgrades remain deliberate decisions.
-- CI is GitHub Actions and runs this same gate plus an integration job (`make docker-up` →
-  migrate → `make smoke-api` → `make smoke-demo-flows`). A change that passes locally but breaks a
-  workflow still fails CI, so run `make actions-lint` after touching `.github/` and keep workflows
-  calling Makefile targets. The integration job keeps its name because the branch ruleset requires
-  it verbatim.
+- CI is one GitHub Actions workflow with two jobs: `quality` runs the same gate, `compose` validates
+  compose and builds the deploy images (ADR 0038); smoke tests are local only. A change that passes
+  locally but breaks a workflow still fails CI, so run `make actions-lint` after touching `.github/`
+  and keep workflows calling Makefile targets. Job names are required status checks, so rename them
+  only together with the branch ruleset.
 - End-to-end checks available locally: `make smoke-api` (requires Postgres running and migrations
   applied; it builds and starts its own API instance, so stop any dev server first) covers business
   objects, records, the error branches, definition versioning, the process runtime (start → approve
@@ -46,11 +46,11 @@
 ## GitHub-side gate (not in the repo, easy to forget)
 
 - `main` is protected by the ruleset `main protection` (Settings → Rules): pull request required,
-  linear history, no force push, no deletion, and four required status checks matched by exact job
-  name — `Quality gate (lint, types, tests, build)`, `API integration (PostgreSQL + smoke test)`,
-  `Analyze (go)`, `Analyze (javascript-typescript)`.
-  Renaming a CI or CodeQL job therefore blocks PRs with "Expected — waiting for status to be
-  reported" until the ruleset is updated: change job names and the ruleset in the same effort.
+  linear history, no force push, no deletion, and two required status checks matched by exact job
+  name — `Quality gate (toolchain, workflows, API, web)` and `Compose config and deployment
+  images` (ADR 0038).
+  Renaming a CI job therefore blocks PRs with "Expected — waiting for status to be reported"
+  until the ruleset is updated: change job names and the ruleset in the same effort.
 - The repository admin role is an always-bypass actor, so the owner can still push directly to
   `main` and merge without waiting; non-admin collaborators and fork PRs cannot.
 - Merge commits are disabled repo-wide (squash or rebase only) to match the linear-history rule.

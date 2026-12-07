@@ -28,8 +28,9 @@ make dev                     # API :21501 + web :21500
 
 ## Before opening a pull request (authorised contributors)
 
-- `make quality-check` must pass — it is the same gate CI runs (`make smoke-api` additionally
-  exercises the API against PostgreSQL and runs in CI's integration job).
+- `make quality-check` must pass — it is the same gate CI runs. Run the relevant smoke targets
+  (`make smoke-api`, `make smoke-demo-flows`, `make smoke-restart`) locally when behaviour changes;
+  CI builds the deployment images but no longer runs those smoke tests (ADR 0038).
 - Behaviour changes keep the OpenAPI document, the generated contract types and the docs in sync
   (`make contract-generate`).
 - Add or update tests for behaviour changes.
@@ -37,7 +38,8 @@ make dev                     # API :21501 + web :21500
 - Every screen or feature keeps an honest `live` / `mock` / `concept` label (ADR 0002).
 - New dependencies must be permissively licensed (MIT, BSD, Apache-2.0, ISC). Copyleft
   (GPL, LGPL, AGPL, SSPL) and source-available licences are not accepted — this is a proprietary
-  product and cannot absorb them. The dependency-review workflow enforces this on pull requests.
+  product and cannot absorb them. There is no automated dependency review: check each new licence
+  before adding it (ADR 0038).
 - Never weaken the quality gate, the security controls or the CI configuration to make a change
   pass. If a gate is wrong, fix the gate deliberately in its own change with a reason.
 - No secrets, tokens or personal data in the diff.

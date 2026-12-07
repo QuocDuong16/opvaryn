@@ -11,7 +11,7 @@
 | [`../SECURITY.md`](../SECURITY.md) | Chính sách báo lỗ hổng và phạm vi bảo mật |
 | [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Ai được commit, quy tắc PR, ràng buộc license của dependency |
 | [`../CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | Quy ước ứng xử (Contributor Covenant 2.1) |
-| [`../.github/`](../.github/) | CI (quality gate + integration), CodeQL, dependency review, Dependabot, template issue/PR |
+| [`../.github/`](../.github/) | CI (quality gate + compose config/build), template issue/PR |
 | [`adr/`](adr/) | Architecture Decision Records của repo này |
 
 ## Quan hệ giữa playbook và repo
@@ -56,3 +56,4 @@
 - [0027 — Lịch sử thay đổi từng trường của bản ghi, chỉ ghi thêm](adr/0027-record-audit.md)
 - [0028 — Cooldown sau nhiều lần đăng nhập sai](adr/0028-login-cooldown.md)
 - [0029 — Mở khoá đăng nhập ngay trong khu vực quản trị](adr/0029-unlock-sign-in-from-the-admin-area.md)
+- [0038 — CI gọn theo mô hình các project anh em](adr/0038-ci-theo-kieu-cac-project-anh-em.md)

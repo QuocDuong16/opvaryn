@@ -196,7 +196,7 @@ web-outdated: ## List outdated web dependencies in the workspace
 	@pnpm -r outdated || true
 
 # --bump also shows upgrades outside the pinned version ranges (including majors):
-# Dependabot ignores majors, and a toolchain bump is a deliberate decision.
+# a toolchain bump is a deliberate decision; there is no automated update bot.
 toolchain-outdated: ## List newer versions of the mise-pinned tools
 	@command -v mise >/dev/null 2>&1 || { echo "Missing mise — install mise, then run 'mise install'." >&2; exit 1; }
 	mise outdated --bump

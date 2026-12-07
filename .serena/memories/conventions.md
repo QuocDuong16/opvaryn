@@ -102,10 +102,10 @@
 ## Compliance and CI
 
 - Proprietary product: dependencies must be permissively licensed (MIT, BSD, Apache-2.0, ISC).
-  Copyleft (GPL, LGPL, AGPL, SSPL) and source-available licences are rejected by the
-  dependency-review workflow — do not add them by hand either.
+  Copyleft (GPL, LGPL, AGPL, SSPL) and source-available licences are rejected — review each new
+  dependency's licence by hand (ADR 0038).
 - Workflows call Makefile targets instead of duplicating checks, and every `uses:` stays pinned by
-  full commit SHA with a version comment.
+  full commit SHA with a version comment; update pins by hand, no Dependabot.
 - The repository is public but not open source; never import code or assets from other projects
   without a compatible licence, and keep the required-docs list in `scripts/check-docs.mjs` in sync.
 

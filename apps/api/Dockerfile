@@ -1,7 +1,7 @@
 # OPVARYN API image: one static binary plus the migrations it applies on deploy.
 #
 # Base images are pinned by digest (AGENTS.md): a tag can be re-pushed, a digest
-# cannot. Dependabot watches this file for base-image updates.
+# cannot. Update the digest by hand after scanning a candidate tag.
 # syntax=docker/dockerfile:1
 
 FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build

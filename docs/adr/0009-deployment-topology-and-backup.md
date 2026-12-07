@@ -42,9 +42,9 @@ dùng được.
    `schema_migrations` và số dòng các bảng chính với nguồn, kiểm tra mọi instance còn trỏ đúng bản ghi
    và phiên bản định nghĩa, rồi **start API trỏ vào bản phục hồi** để chứng minh đăng nhập và đọc
    inbox chạy được. Database nguồn không bị ghi; database tạm bị xoá kể cả khi drill fail.
-6. **CI build image, không push.** Job integration có thêm bước `make images-build`, để Dockerfile
-   hỏng hoặc base image ngừng resolve làm fail gate thay vì làm hỏng lần deploy sau. Workflow vẫn gọi
-   target Makefile, tên job không đổi (branch ruleset).
+6. **CI build image, không push.** Job `compose` gọi `make images-build` để Dockerfile hỏng hoặc
+   base image ngừng resolve làm fail gate thay vì làm hỏng lần deploy sau; workflow vẫn gọi target
+   Makefile (ADR 0038).
 7. **Không có staging** ở giai đoạn này (đúng ADR 0008): pilot chạy một môi trường, mọi thay đổi đi
    qua `main` + CI. Khi cần staging, đó là ADR mới.
 8. **TLS do một service Caddy trong compose lo** (bổ sung 2026-10-14, sau khi chủ dự án chọn phương
