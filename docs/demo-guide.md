@@ -11,7 +11,7 @@ Cần [mise](https://mise.jdx.dev) và Docker. Cổng dùng dải 21xxx để kh
 web **21500**, API **21501**, PostgreSQL **21532**.
 
 ```bash
-mise install                 # go 1.27.4, node 26.14.0, pnpm 12.26.0 + công cụ Go
+mise install                 # go 1.27.5, node 26.15.0, pnpm 12.29.0 + công cụ Go
 pnpm install                 # dependency cho apps/web và packages
 cp .env.example .env         # tuỳ chọn: code đã có default khớp với file mẫu
 ```

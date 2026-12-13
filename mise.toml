@@ -8,15 +8,15 @@ lockfile = true
 pnpm = "github:pnpm/pnpm"
 
 [tools]
-go = "1.27.4"
-node = "26.14.0"
-pnpm = "12.26.0"
+go = "1.27.5"
+node = "26.15.0"
+pnpm = "12.29.0"
 
-"go:golang.org/x/tools/gopls" = "0.24.0"
-"go:golang.org/x/vuln/cmd/govulncheck" = "1.10.0"
+"go:golang.org/x/tools/gopls" = "0.25.0"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.11.0"
 "go:github.com/securego/gosec/v2/cmd/gosec" = "2.30.0"
 
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 actionlint = "1.7.12"
 # actionlint shells out to shellcheck for `run:` blocks.
 shellcheck = "0.12.0"
