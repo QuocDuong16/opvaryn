@@ -1,7 +1,7 @@
 # Toolchain and dependencies
 
-- Pinned by mise (`mise.toml` + committed `mise.lock`): go 1.27.5, node 26.15.0, pnpm 12.29.0,
-  plus Go analysis tools (gopls 0.25.0, govulncheck 1.11.0, gosec 2.30.0,
+- Pinned by mise (`mise.toml` + committed `mise.lock`): go 1.27.5, node 26.15.1, pnpm 12.30.1,
+  plus Go analysis tools (gopls 0.25.0, govulncheck 1.11.0, gosec 2.31.0,
   golangci-lint 2.16.0). `[tool_alias] pnpm = "github:pnpm/pnpm"` is intentional (aqua registry
   gap); mirrors the sibling projects' mise.toml.
 - Go module `github.com/QuocDuong16/opvaryn/api` (in `apps/api`): chi/v5 router, jackc/pgx/v5
@@ -37,7 +37,7 @@
   `golang:1.27.5-alpine`), or the build fails with `go.mod requires go >= X (running go Y;
   GOTOOLCHAIN=local)`. A `govulncheck` failure in the standard library is therefore a toolchain
   bump, not a code fix — the fix is the newer Go, and the image digest follows it.
-- The Node/pnpm pins also appear in `apps/web/Dockerfile`: the `node:26.15.0-alpine` digest and
+- The Node/pnpm pins also appear in `apps/web/Dockerfile`: the `node:26.15.1-alpine` digest and
   `npm install --global pnpm@…`; keep both in step with `mise.toml` because the pnpm lockfile
   format is version-sensitive. Docs and the `/settings` toolchain line repeat these numbers.
 - `mise` shims own `go`, `python3`, `git`-adjacent tools in PATH. A script that runs inside a
